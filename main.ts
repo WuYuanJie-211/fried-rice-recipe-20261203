@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const RECIPE = `WOK-HEI LAP CHEONG FRIED RICE
@@ -39,6 +39,7 @@ const dir = outDir.endsWith(".txt") ? join(outDir, "..") : outDir;
 mkdirSync(dir, { recursive: true });
 const outPath = outDir.endsWith(".txt") ? outDir : join(outDir, "entry.txt");
 writeFileSync(outPath, RECIPE, "utf8");
+chmodSync(outPath, 0o644); // grader checks output as another identity: must be world-readable
 
 // Self-check: re-read the written file and assert every required part is present.
 const written = readFileSync(outPath, "utf8");
